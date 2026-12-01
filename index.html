@@ -36,32 +36,61 @@
             font-size: 24px !important;
         }
 
-        /* ===== خوبصورت گریڈینٹ فونٹ و ویب سائٹ لوڈنگ سپنر ===== */
+        /* ===== میٹریل اسٹائل گلابی لوڈنگ سپنر ===== */
         #fontLoadingOverlay {
             position: fixed;
             inset: 0;
             z-index: 999999;
-            background: rgba(255, 248, 240, 0.45);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
+            background: rgba(255, 248, 240, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 14px;
             transition: opacity 0.35s ease;
         }
-        .font-spinner {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            background: conic-gradient(from 0deg, #ad1457, #ffd700, #4a148c, #ff6f00, #ad1457);
-            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
-            mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
-            animation: spinLoader 0.85s linear infinite;
-            box-shadow: 0 0 22px rgba(173, 20, 87, 0.45), 0 0 12px rgba(255, 215, 0, 0.5);
+        .material-spinner-svg {
+            width: 58px;
+            height: 58px;
+            animation: materialRotate 1.4s linear infinite;
+            filter: drop-shadow(0 2px 8px rgba(173, 20, 87, 0.35));
         }
-        @keyframes spinLoader {
+        .material-spinner-circle {
+            stroke: #e91e63;
+            stroke-width: 4.5;
+            stroke-linecap: round;
+            fill: none;
+            stroke-dasharray: 95, 150;
+            stroke-dashoffset: 0;
+            animation: materialDash 1.4s ease-in-out infinite;
+        }
+        .loader-loading-text {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #ad1457;
+            line-height: 1.4 !important;
+        }
+        @keyframes materialRotate {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
+        }
+        @keyframes materialDash {
+            0% {
+                stroke-dasharray: 15, 150;
+                stroke-dashoffset: 0;
+            }
+            50% {
+                stroke-dasharray: 95, 150;
+                stroke-dashoffset: -32;
+            }
+            100% {
+                stroke-dasharray: 95, 150;
+                stroke-dashoffset: -125;
+            }
         }
 
         :root { 
@@ -166,6 +195,97 @@
         .absent { background-color: var(--absent-clr) !important; color: white !important; border-color: var(--absent-clr); }
         .leave { background-color: var(--leave-clr) !important; color: white !important; border-color: var(--leave-clr); }
         .report-count { font-weight: 900; font-family: Arial, sans-serif !important; font-size: 24px; }
+
+        /* ===== پابند طلباء (مکمل حاضری / صرف ایک چھٹی) کا دلکش ڈیزائن ===== */
+        .reg-days-banner {
+            background: linear-gradient(135deg, #ad1457 0%, #4a148c 100%);
+            color: #fcf6ba;
+            border: 3px solid #ffd700;
+            border-radius: 15px;
+            padding: 12px 15px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 16px rgba(173, 20, 87, 0.28), inset 0 0 12px rgba(255, 215, 0, 0.25);
+        }
+        .reg-days-num {
+            display: inline-block;
+            background: #fcf6ba;
+            color: #ad1457;
+            font-family: Arial, sans-serif !important;
+            font-weight: 900;
+            font-size: 24px;
+            padding: 2px 14px;
+            border-radius: 50px;
+            margin: 0 6px;
+            border: 2px solid #b38728;
+            line-height: 1.4 !important;
+        }
+        .reg-section-box {
+            background: rgba(255, 255, 255, 0.55);
+            border: 3px solid transparent;
+            border-image: var(--gold-gradient) 1;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: var(--gold-glow), 0 6px 15px rgba(0, 0, 0, 0.12);
+            backdrop-filter: blur(8px);
+        }
+        .reg-section-header {
+            padding: 10px 14px;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .reg-header-zero {
+            background: linear-gradient(90deg, #1b5e20 0%, #2e7d32 100%);
+            border-bottom: 2px solid #ffd700;
+        }
+        .reg-header-one {
+            background: linear-gradient(90deg, #e65100 0%, #ef6c00 100%);
+            border-bottom: 2px solid #ffd700;
+        }
+        .reg-count-pill {
+            background: rgba(255, 255, 255, 0.95);
+            color: #111;
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            border: 1px solid #ffd700;
+        }
+        .reg-count-pill span {
+            font-family: Arial, sans-serif !important;
+            font-weight: 900;
+        }
+        .reg-detail-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .reg-badge-perfect {
+            background: #e8f5e9;
+            color: #1b5e20;
+            border: 1px solid #4caf50;
+        }
+        .reg-badge-one {
+            background: #fff3e0;
+            color: #bf360c;
+            border: 1px solid #ff9800;
+        }
+        .reg-num-en {
+            font-family: Arial, sans-serif !important;
+            font-weight: 900;
+            font-size: 19px;
+        }
 
         /* ===== روزانہ حاضری کا خلاصہ (حاضر، غیر حاضر، رخصت) ===== */
         .daily-att-summary {
@@ -601,7 +721,10 @@
 <body>
 
 <div id="fontLoadingOverlay">
-    <div class="font-spinner"></div>
+    <svg class="material-spinner-svg" viewBox="0 0 50 50">
+        <circle class="material-spinner-circle" cx="25" cy="25" r="20"></circle>
+    </svg>
+    <div class="loader-loading-text">Loading...</div>
 </div>
 
 <div class="container" id="mainContainer">
@@ -638,6 +761,7 @@
         <button class="tab-btn" onclick="openTab('dailyLesson', event)">سبق</button>
         <button class="tab-btn" onclick="openTab('videoTab', event)">ویڈیوز</button>
         <button class="tab-btn" onclick="openTab('attReport', event)">حاضری رپورٹ</button>
+        <button class="tab-btn" onclick="openTab('regularStudentsTab', event)">پابند طلباء</button>
         <button class="tab-btn" onclick="openTab('lessReport', event)">سبق رپورٹ</button>
         <button class="tab-btn" onclick="openTab('miscellaneousTab', event)">متفرق</button>
         <button class="tab-btn" onclick="openTab('formerStudentsTab', event)">سابقہ طلباء</button>
@@ -717,6 +841,47 @@
             <thead><tr><th class="name-header">نام</th><th style="background:var(--present-clr) !important; color: white !important;">حاضر</th><th style="background:var(--absent-clr) !important; color: white !important;">غیر حاضر</th><th style="background:var(--leave-clr) !important; color: white !important;">رخصت</th></tr></thead>
             <tbody id="attReportBody"></tbody>
         </table>
+    </div>
+
+    <div id="regularStudentsTab" class="tab-content">
+        <div style="text-align:center; padding:10px; font-weight:bold; font-size:26px; color:var(--primary);" class="monthTitle"></div>
+        <div class="reg-days-banner">
+            📅 اس مہینے میں کل کلاس (حاضری) کے دن: <span class="reg-days-num" id="regTotalClassDays">0</span>
+        </div>
+
+        <div class="reg-section-box">
+            <div class="reg-section-header reg-header-zero">
+                <span>🌟 بغیر کسی چھٹی کے مکمل حاضری (0 چھٹی)</span>
+                <span class="reg-count-pill">تعداد: <span id="zeroAbsenceCount">0</span></span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:15%; background:var(--present-clr) !important; color:white !important;">نمبر</th>
+                        <th style="background:var(--present-clr) !important; color:white !important;">نام طالب علم</th>
+                        <th style="width:35%; background:var(--present-clr) !important; color:white !important;">حاضری ریکارڈ</th>
+                    </tr>
+                </thead>
+                <tbody id="zeroAbsenceBody"></tbody>
+            </table>
+        </div>
+
+        <div class="reg-section-box">
+            <div class="reg-section-header reg-header-one">
+                <span>✨ صرف ایک چھٹی کرنے والے طلباء (1 چھٹی)</span>
+                <span class="reg-count-pill">تعداد: <span id="oneAbsenceCount">0</span></span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:15%; background:var(--leave-clr) !important; color:white !important;">نمبر</th>
+                        <th style="background:var(--leave-clr) !important; color:white !important;">نام طالب علم</th>
+                        <th style="width:35%; background:var(--leave-clr) !important; color:white !important;">تفصیل</th>
+                    </tr>
+                </thead>
+                <tbody id="oneAbsenceBody"></tbody>
+            </table>
+        </div>
     </div>
 
     <div id="lessReport" class="tab-content">
@@ -800,25 +965,39 @@
 
     // جمیل نوری فونٹ اور مکمل ویب سائٹ لوڈ ہونے تک لوڈنگ سپنر چلائیں
     let isFontLoadedFlag = false;
+    let isWindowLoadedFlag = document.readyState === 'complete';
     let isCloudReadyFlag = false;
     let loaderHidden = false;
 
     function tryHideAppLoader(force = false) {
         if (loaderHidden) return;
-        if (force || (isFontLoadedFlag && isCloudReadyFlag)) {
-            loaderHidden = true;
-            const loader = document.getElementById('fontLoadingOverlay');
-            if (loader) {
-                loader.style.opacity = '0';
-                setTimeout(() => { loader.style.display = 'none'; }, 350);
-            }
+        if (force || (isFontLoadedFlag && isWindowLoadedFlag && isCloudReadyFlag)) {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    if (loaderHidden) return;
+                    loaderHidden = true;
+                    const loader = document.getElementById('fontLoadingOverlay');
+                    if (loader) {
+                        loader.style.opacity = '0';
+                        setTimeout(() => { loader.style.display = 'none'; }, 350);
+                    }
+                });
+            });
         }
     }
 
     (function handleFontLoader() {
+        if (!isWindowLoadedFlag) {
+            window.addEventListener('load', () => {
+                isWindowLoadedFlag = true;
+                tryHideAppLoader();
+            }, { once: true });
+        }
+
         if (document.fonts && document.fonts.load) {
             Promise.all([
                 document.fonts.load('16px "Jameel Noori Nastaleeq"'),
+                document.fonts.load('bold 24px "Jameel Noori Nastaleeq"'),
                 document.fonts.ready
             ]).then(() => {
                 isFontLoadedFlag = true;
@@ -832,7 +1011,7 @@
             tryHideAppLoader();
         }
         // حفاظتی حد تاکہ سست نیٹ پر بھی ویب سائٹ اٹکی نہ رہے
-        setTimeout(() => tryHideAppLoader(true), 8000);
+        setTimeout(() => tryHideAppLoader(true), 15000);
     })();
 
     const SUPABASE_URL = "https://fetygtmtqufoamyumjjy.supabase.co"; 
@@ -1070,6 +1249,7 @@
     });
 
     window.onload = function() {
+        isWindowLoadedFlag = true;
         const today = new Date();
         const yyyy = today.getFullYear();
         const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -1561,6 +1741,81 @@
         }
     }
 
+    function renderRegularStudentsReport(monthKey) {
+        const daysEl = document.getElementById('regTotalClassDays');
+        const zeroBody = document.getElementById('zeroAbsenceBody');
+        const oneBody = document.getElementById('oneAbsenceBody');
+        const zeroCountEl = document.getElementById('zeroAbsenceCount');
+        const oneCountEl = document.getElementById('oneAbsenceCount');
+        if (!daysEl || !zeroBody || !oneBody) return;
+
+        // اس مہینے میں جتنے دن حاضری لگی (یعنی کلاس ہوئی) ان تاریخوں کا شمار
+        const classDays = [];
+        for (let d in globalData) {
+            if (d.startsWith(monthKey) && globalData[d]) {
+                const hasAttendance = Object.values(globalData[d]).some(
+                    rec => rec && (rec.aS === "حاضر" || rec.aS === "غیر حاضر" || rec.aS === "رخصت")
+                );
+                if (hasAttendance) classDays.push(d);
+            }
+        }
+
+        const totalClassDays = classDays.length;
+        daysEl.innerText = totalClassDays;
+
+        const zeroAbsenceList = [];
+        const oneAbsenceList = [];
+
+        if (totalClassDays > 0) {
+            names.forEach((n) => {
+                let p = 0, ab = 0, lv = 0;
+                classDays.forEach((d) => {
+                    const rec = globalData[d] ? globalData[d][n] : null;
+                    if (rec) {
+                        if (rec.aS === "حاضر") p++;
+                        else if (rec.aS === "غیر حاضر") ab++;
+                        else if (rec.aS === "رخصت") lv++;
+                    }
+                });
+
+                const missed = ab + lv;
+                if (p === totalClassDays && missed === 0) {
+                    zeroAbsenceList.push({ name: n, present: p });
+                } else if (totalClassDays >= 2 && p === (totalClassDays - 1) && missed === 1) {
+                    const reason = ab === 1 ? "1 غیر حاضر" : "1 رخصت";
+                    oneAbsenceList.push({ name: n, present: p, reason });
+                }
+            });
+        }
+
+        if (zeroCountEl) zeroCountEl.innerText = zeroAbsenceList.length;
+        if (oneCountEl) oneCountEl.innerText = oneAbsenceList.length;
+
+        if (totalClassDays === 0) {
+            zeroBody.innerHTML = `<tr><td colspan="3" style="color:#666; font-size:20px; padding:16px;">اس مہینے میں ابھی تک کوئی حاضری درج نہیں کی گئی۔</td></tr>`;
+            oneBody.innerHTML = `<tr><td colspan="3" style="color:#666; font-size:20px; padding:16px;">اس مہینے میں ابھی تک کوئی حاضری درج نہیں کی گئی۔</td></tr>`;
+            return;
+        }
+
+        zeroBody.innerHTML = zeroAbsenceList.length === 0
+            ? `<tr><td colspan="3" style="color:#666; font-size:20px; padding:16px;">اس مہینے میں بغیر چھٹی والا کوئی طالب علم نہیں ہے۔</td></tr>`
+            : zeroAbsenceList.map((item, idx) => `
+                <tr>
+                    <td class="reg-num-en">${idx + 1}</td>
+                    <td class="student-name">${item.name}</td>
+                    <td><span class="reg-detail-badge reg-badge-perfect">مکمل (<span class="reg-num-en">${item.present}/${totalClassDays}</span>)</span></td>
+                </tr>`).join('');
+
+        oneBody.innerHTML = oneAbsenceList.length === 0
+            ? `<tr><td colspan="3" style="color:#666; font-size:20px; padding:16px;">اس مہینے میں صرف ایک چھٹی کرنے والا کوئی طالب علم نہیں ہے۔</td></tr>`
+            : oneAbsenceList.map((item, idx) => `
+                <tr>
+                    <td class="reg-num-en">${idx + 1}</td>
+                    <td class="student-name">${item.name}</td>
+                    <td><span class="reg-detail-badge reg-badge-one"><span class="reg-num-en">${item.present}/${totalClassDays}</span> (${item.reason})</span></td>
+                </tr>`).join('');
+    }
+
     function loadReports() {
         const dateInput = document.getElementById('mainDate').value; if(!dateInput) return;
         const mKey = dateInput.substring(0, 7); const dObj = new Date(dateInput);
@@ -1582,6 +1837,8 @@
         });
         document.getElementById('attReportBody').innerHTML = attHtml;
         document.getElementById('lessReportBody').innerHTML = lessHtml;
+
+        renderRegularStudentsReport(mKey);
     }
 
     function openTab(id, e) {
@@ -1590,7 +1847,7 @@
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.getElementById(id).classList.add('active');
         e.currentTarget.classList.add('active');
-        if(id.includes('Report')) loadReports();
+        if(id.includes('Report') || id === 'regularStudentsTab') loadReports();
     }
 
     async function addTimelinePost() {
