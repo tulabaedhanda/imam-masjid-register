@@ -2231,6 +2231,93 @@
         }
     }
 
+    function pauseAllDriveVideos(exceptVideoEl = null) {
+        document.querySelectorAll('.fb-drive-video').forEach(v => {
+            if (v !== exceptVideoEl && !v.paused) {
+                try { v.pause(); } catch (e) {}
+            }
+        });
+    }
+
+    function probeDriveVideo(driveId, wrapId) {
+        const probe = document.createElement('video');
+        probe.preload = 'metadata';
+        probe.muted = true;
+        const streamUrl = `https://drive.usercontent.google.com/download?id=${driveId}&export=download&confirm=t`;
+
+        const cleanup = () => {
+            probe.onloadedmetadata = null;
+            probe.onerror = null;
+            try {
+                probe.removeAttribute('src');
+                probe.load();
+            } catch (e) {}
+        };
+
+        probe.onloadedmetadata = function() {
+            const vw = probe.videoWidth || 0;
+            const vh = probe.videoHeight || 0;
+            cleanup();
+            const wrap = document.getElementById(wrapId);
+            if (!wrap) return;
+            wrap.dataset.isDriveVideo = '1';
+            if (vw > 0 && vh > 0) {
+                wrap.dataset.vw = vw;
+                wrap.dataset.vh = vh;
+            }
+            const playOverlay = wrap.querySelector('.fb-drive-play-layer');
+            if (playOverlay) playOverlay.style.display = 'flex';
+        };
+
+        probe.onerror = function() {
+            cleanup();
+        };
+
+        probe.src = streamUrl;
+    }
+
+    function playDriveVideo(wrapId, driveId) {
+        const wrap = document.getElementById(wrapId);
+        if (!wrap) return;
+        pauseAllCustomYT();
+        pauseAllDriveVideos();
+
+        const img = wrap.querySelector('img.fb-free-img');
+        const natW = Number(wrap.dataset.vw) || (img && img.naturalWidth) || 16;
+        const natH = Number(wrap.dataset.vh) || (img && img.naturalHeight) || 9;
+        const streamUrl = `https://drive.usercontent.google.com/download?id=${driveId}&export=download&confirm=t`;
+
+        const videoEl = document.createElement('video');
+        videoEl.className = 'fb-drive-video';
+        videoEl.controls = true;
+        videoEl.autoplay = true;
+        videoEl.playsInline = true;
+        videoEl.setAttribute('playsinline', '');
+        videoEl.setAttribute('webkit-playsinline', '');
+        videoEl.style.cssText = 'width: 100%; height: auto; display: block; background: #000;';
+        if (img && img.src) videoEl.poster = img.src;
+
+        videoEl.onplay = function() {
+            pauseAllCustomYT();
+            pauseAllDriveVideos(videoEl);
+        };
+
+        videoEl.onerror = function() {
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://drive.google.com/file/d/${driveId}/preview`;
+            iframe.style.cssText = `aspect-ratio: ${natW} / ${natH}; width: 100%; border: none; display: block; background: #000;`;
+            iframe.allowFullscreen = true;
+            iframe.allow = 'autoplay; fullscreen';
+            wrap.innerHTML = '';
+            wrap.appendChild(iframe);
+        };
+
+        videoEl.src = streamUrl;
+        wrap.innerHTML = '';
+        wrap.appendChild(videoEl);
+        videoEl.play().catch(() => {});
+    }
+
     function escapeHtmlSafe(str) {
         return String(str || '')
             .replace(/&/g, '&amp;')
@@ -2282,7 +2369,15 @@
             const driveId = extractGoogleDriveId(url);
             if (driveId) {
                 const directImgUrl = `https://lh3.googleusercontent.com/d/${driveId}`;
-                return `<img src="${directImgUrl}" class="fb-free-img" loading="lazy" alt="تصویر" onerror="handleDriveImgError(this, '${driveId}')">`;
+                const wrapId = `driveMediaWrap_${idx}_${driveId}`;
+                setTimeout(() => probeDriveVideo(driveId, wrapId), 0);
+                return `
+                    <div id="${wrapId}" style="position: relative; width: 100%; overflow: hidden;">
+                        <img src="${directImgUrl}" class="fb-free-img" loading="lazy" alt="میڈیا" onerror="handleDriveImgError(this, '${driveId}')">
+                        <div class="fb-drive-play-layer" onclick="playDriveVideo('${wrapId}', '${driveId}')" style="display: none; position: absolute; inset: 0; align-items: center; justify-content: center; cursor: pointer; background: rgba(0,0,0,0.18);">
+                            <div class="native-yt-center-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><polygon points="6,4 20,12 6,20"></polygon></svg></div>
+                        </div>
+                    </div>`;
             }
             let embedUrl = url.replace('/view?usp=sharing', '/preview').replace('/view', '/preview').replace('?usp=drivesdk', '');
             return `<iframe src="${embedUrl}" style="aspect-ratio: 16/9; width: 100%; border:none;" allowfullscreen></iframe>`;
@@ -2759,6 +2854,7 @@
         Object.keys(ytPlayers).forEach(id => {
             if (id !== exceptBoxId) pauseCustomYT(id);
         });
+        pauseAllDriveVideos();
     }
 
     function getVolumeSVG(muted) {
