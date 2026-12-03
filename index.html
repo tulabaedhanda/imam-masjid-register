@@ -479,11 +479,7 @@
         .fb-post-title { font-size: 22px; font-weight: bold; color: #050505; margin: 0 0 8px 0; padding: 0 14px; line-height: 1.6; }
         
         .fb-post-media { 
-            width: 100%; overflow: hidden; margin: 4px 0 0 0; position: relative; background: #000;
-            display: flex; justify-content: center; align-items: center;
-        }
-        .fb-post-media:has(.fb-free-img) {
-            background: transparent;
+            width: 100%; overflow: hidden; margin: 4px 0 0 0; position: relative; background: transparent;
             display: block;
         }
         .fb-post-media .native-yt-card {
@@ -492,6 +488,8 @@
             border-right: none !important;
             margin: 0 auto !important;
             box-shadow: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
         }
         .fb-free-img {
             width: 100%;
@@ -1283,6 +1281,9 @@
 
 <script>
     const GOOGLE_MIC_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display:block;"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>`;
+
+    // پرانا محفوظ شدہ کمنٹ نام صاف کریں تاکہ پہلے سے کوئی نام لکھا نہ آئے
+    try { localStorage.removeItem('hussain_masjid_commenter_name'); } catch (e) {}
 
     // جمیل نوری فونٹ اور مکمل ویب سائٹ لوڈ ہونے تک لوڈنگ سپنر چلائیں
     let isFontLoadedFlag = false;
@@ -2248,7 +2249,7 @@
 
     function buildCustomYTBox({ boxId, videoId = '', listId = '', isShort = false }) {
         const cardStyle = "max-width: 100%; width: 100%;";
-        const stageStyle = "aspect-ratio: 16/9;";
+        const stageStyle = isShort ? "aspect-ratio: 9/16;" : "aspect-ratio: 16/9;";
         const thumbSrc = videoId ? `https://i.ytimg.com/vi/${videoId}/sddefault.jpg` : `data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7`;
         const thumbFallback = videoId ? `onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${videoId}/hqdefault.jpg';"` : '';
 
@@ -2302,18 +2303,6 @@
     function saveLikedPostsMap(map) {
         try {
             localStorage.setItem('hussain_masjid_liked_posts', JSON.stringify(map));
-        } catch (e) {}
-    }
-
-    function getSavedCommenterName() {
-        try {
-            return localStorage.getItem('hussain_masjid_commenter_name') || '';
-        } catch (e) { return ''; }
-    }
-
-    function saveCommenterName(name) {
-        try {
-            if (name) localStorage.setItem('hussain_masjid_commenter_name', name);
         } catch (e) {}
     }
 
@@ -2390,8 +2379,6 @@
         let authorVal = nameInput ? nameInput.value.trim() : '';
         if (!authorVal) {
             authorVal = isTeacherMode ? 'ناصر علی (استاد)' : 'زائر';
-        } else {
-            saveCommenterName(authorVal);
         }
 
         const dObj = new Date();
@@ -2427,7 +2414,6 @@
         }
 
         const likedMap = getLikedPostsMap();
-        const savedName = escapeHtmlSafe(getSavedCommenterName());
 
         let html = '';
         timelinePosts.forEach((post, idx) => {
@@ -2507,14 +2493,14 @@
                             ${commentsListHtml}
                             <form class="fb-comment-form" onsubmit="submitPostComment(${idx}, event)">
                                 <div class="fb-name-reveal-row" id="fbNameRow_${idx}">
-                                    <input type="text" id="fbCommentName_${idx}" class="fb-comment-name-input" value="${savedName}" placeholder="Your name...">
+                                    <input type="text" id="fbCommentName_${idx}" class="fb-comment-name-input" value="" autocomplete="off" placeholder="Your name...">
                                 </div>
                                 <div class="fb-comment-composer">
                                     <div class="fb-composer-avatar">
                                         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                                     </div>
                                     <div class="fb-comment-pill">
-                                        <input type="text" id="fbCommentInput_${idx}" class="fb-comment-text-input" placeholder="Write a comment..." onfocus="revealCommentNameRow(${idx})">
+                                        <input type="text" id="fbCommentInput_${idx}" class="fb-comment-text-input" autocomplete="off" placeholder="Write a comment..." onfocus="revealCommentNameRow(${idx})">
                                         <button type="submit" class="fb-comment-send-btn" title="Post comment">
                                             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
                                         </button>
@@ -2556,14 +2542,8 @@
                 const stageEl = box.querySelector('.native-yt-stage');
                 if (data.width && data.height && stageEl) {
                     stageEl.style.aspectRatio = `${data.width} / ${data.height}`;
-                    if (data.height > data.width) {
-                        box.style.maxWidth = '270px';
-                        box.style.width = '100%';
-                        box.style.margin = '0 auto';
-                    } else {
-                        box.style.maxWidth = '100%';
-                        box.style.width = '100%';
-                    }
+                    box.style.maxWidth = '100%';
+                    box.style.width = '100%';
                 }
             }).catch(() => {});
     }
