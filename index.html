@@ -2161,6 +2161,19 @@
         return '';
     }
 
+    function handleDriveImgError(imgEl, driveId) {
+        if (!imgEl.dataset.triedBackup) {
+            imgEl.dataset.triedBackup = '1';
+            imgEl.src = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
+        } else {
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://drive.google.com/file/d/${driveId}/preview`;
+            iframe.style.cssText = 'aspect-ratio: 16/9; width: 100%; border: none; display: block;';
+            iframe.allowFullscreen = true;
+            imgEl.replaceWith(iframe);
+        }
+    }
+
     function escapeHtmlSafe(str) {
         return String(str || '')
             .replace(/&/g, '&amp;')
@@ -2212,9 +2225,7 @@
             const driveId = extractGoogleDriveId(url);
             if (driveId) {
                 const directImgUrl = `https://lh3.googleusercontent.com/d/${driveId}`;
-                const backupImgUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
-                const previewIframe = `<iframe src="https://drive.google.com/file/d/${driveId}/preview" style="aspect-ratio: 16/9; width: 100%; border:none;" allowfullscreen></iframe>`;
-                return `<img src="${directImgUrl}" class="fb-free-img" loading="lazy" alt="تصویر" onerror="if(!this.dataset.triedBackup){this.dataset.triedBackup='1';this.src='${backupImgUrl}';}else{this.outerHTML='${previewIframe.replace(/'/g, "\\'")}';}">`;
+                return `<img src="${directImgUrl}" class="fb-free-img" loading="lazy" alt="تصویر" onerror="handleDriveImgError(this, '${driveId}')">`;
             }
             let embedUrl = url.replace('/view?usp=sharing', '/preview').replace('/view', '/preview').replace('?usp=drivesdk', '');
             return `<iframe src="${embedUrl}" style="aspect-ratio: 16/9; width: 100%; border:none;" allowfullscreen></iframe>`;
