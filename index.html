@@ -361,38 +361,117 @@
             display: inline-block;
         }
 
-        /* ===== روزانہ حاضری کا خلاصہ (حاضر، غیر حاضر، رخصت) ===== */
+        /* ===== روزانہ حاضری کا خلاصہ (حاضر، غیر حاضر، رخصت - گلاسی ترچھی پتی ڈیزائن) ===== */
         .daily-att-summary {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 15px;
+            gap: 12px;
+            margin-top: 16px;
         }
         .att-sum-card {
-            border: 2px solid #ffd700;
-            border-radius: 12px;
-            padding: 10px 6px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 26px 6px 26px 6px;
+            padding: 13px 8px 11px 8px;
             text-align: center;
-            color: #ffffff;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            backdrop-filter: blur(10px) saturate(140%);
+            -webkit-backdrop-filter: blur(10px) saturate(140%);
+            border: 2px solid rgba(255, 255, 255, 0.58);
+            box-shadow:
+                0 10px 22px rgba(0, 0, 0, 0.24),
+                inset 0 2px 3px rgba(255, 255, 255, 0.55),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .att-sum-card::before {
+            content: '';
+            position: absolute;
+            top: -15%;
+            left: -10%;
+            width: 120%;
+            height: 58%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.08) 100%);
+            border-radius: 0 0 60% 60%;
+            pointer-events: none;
+        }
+        .att-sum-card.att-sum-present {
+            background: linear-gradient(145deg, rgba(46, 174, 78, 0.92) 0%, rgba(22, 122, 46, 0.95) 55%, rgba(11, 78, 28, 0.98) 100%);
+            border-color: rgba(185, 246, 202, 0.8);
+            box-shadow:
+                0 10px 20px rgba(27, 94, 32, 0.36),
+                inset 0 2px 3px rgba(255, 255, 255, 0.52),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.22);
+        }
+        .att-sum-card.att-sum-absent {
+            background: linear-gradient(145deg, rgba(235, 64, 58, 0.92) 0%, rgba(185, 24, 28, 0.95) 55%, rgba(126, 10, 18, 0.98) 100%);
+            border-color: rgba(255, 205, 210, 0.8);
+            box-shadow:
+                0 10px 20px rgba(183, 28, 28, 0.36),
+                inset 0 2px 3px rgba(255, 255, 255, 0.5),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.22);
+        }
+        .att-sum-card.att-sum-leave {
+            background: linear-gradient(145deg, rgba(255, 224, 72, 0.95) 0%, rgba(246, 188, 12, 0.96) 55%, rgba(214, 140, 0, 0.98) 100%);
+            border-color: rgba(255, 248, 196, 0.92);
+            box-shadow:
+                0 10px 20px rgba(204, 132, 0, 0.36),
+                inset 0 2px 4px rgba(255, 255, 255, 0.72),
+                inset 0 -3px 8px rgba(130, 74, 0, 0.24);
         }
         .att-sum-label {
-            font-size: 20px;
+            position: relative;
+            z-index: 1;
+            font-size: 21px;
             font-weight: bold;
             line-height: 1.4 !important;
             color: #ffffff !important;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
         }
         .att-sum-num {
+            position: relative;
+            z-index: 1;
             font-family: Arial, sans-serif !important;
-            font-size: 26px;
+            font-size: 28px;
             font-weight: 900;
-            line-height: 1.3 !important;
+            line-height: 1.25 !important;
             color: #ffffff !important;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+        }
+        .att-sum-card.att-sum-leave .att-sum-label,
+        .att-sum-card.att-sum-leave .att-sum-num {
+            color: #261200 !important;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.65);
         }
 
-        /* ===== روزانہ غیر حاضر اور رخصت طلباء کی نمبر وار فہرست ===== */
+        /* ===== تینوں ڈبوں کے نیچے مسجد کا نام اور دن و تاریخ ===== */
+        .daily-summary-masjid-box {
+            margin: 16px 0 4px 0;
+            padding: 12px 14px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px solid #b38728;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), var(--gold-glow);
+        }
+        .daily-summary-masjid-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary);
+            line-height: 1.5 !important;
+        }
+        .daily-summary-masjid-date {
+            font-size: 20px;
+            font-weight: bold;
+            color: #222222;
+            line-height: 1.5 !important;
+            margin-top: 2px;
+        }
+
+        /* ===== روزانہ غیر حاضر اور رخصت طلباء کی نمبر وار فہرست (ہر 6 بچوں بعد خودکار اگلی قطار) ===== */
         .daily-status-lists-wrap {
-            margin-top: 16px;
+            margin-top: 12px;
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -426,11 +505,31 @@
             background: linear-gradient(90deg, #e65100 0%, #ef6c00 100%);
         }
         .daily-status-list {
-            padding: 10px 16px;
+            padding: 10px 14px;
+            display: grid;
+            gap: 12px;
+            text-align: right;
+            align-items: start;
+        }
+        .daily-status-list.cols-1 {
+            grid-template-columns: 1fr;
+        }
+        .daily-status-list.cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .daily-status-list.cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .daily-status-col {
             display: flex;
             flex-direction: column;
             gap: 4px;
-            text-align: right;
+            min-width: 0;
+        }
+        .daily-status-list.cols-2 .daily-status-col:not(:nth-child(2n)):not(:last-child),
+        .daily-status-list.cols-3 .daily-status-col:not(:nth-child(3n)):not(:last-child) {
+            border-left: 1px dashed #d5d5d5;
+            padding-left: 10px;
         }
         .daily-status-item {
             font-size: 22px;
@@ -438,6 +537,13 @@
             color: #111;
             border-bottom: 1px dashed #e0e0e0;
             padding: 3px 0;
+            word-break: break-word;
+        }
+        .daily-status-list.cols-2 .daily-status-item {
+            font-size: 20px;
+        }
+        .daily-status-list.cols-3 .daily-status-item {
+            font-size: 18px;
         }
         .daily-status-item:last-child {
             border-bottom: none;
@@ -1472,18 +1578,23 @@
         </div>
 
         <div class="daily-att-summary">
-            <div class="att-sum-card" style="background: var(--present-clr); border-color: #ffd700; color: #ffffff;">
+            <div class="att-sum-card att-sum-present">
                 <div class="att-sum-label">حاضر</div>
                 <div class="att-sum-num" id="dailyPresentCount">0</div>
             </div>
-            <div class="att-sum-card" style="background: var(--absent-clr); border-color: #ffd700; color: #ffffff;">
+            <div class="att-sum-card att-sum-absent">
                 <div class="att-sum-label">غیر حاضر</div>
                 <div class="att-sum-num" id="dailyAbsentCount">0</div>
             </div>
-            <div class="att-sum-card" style="background: var(--leave-clr); border-color: #ffd700; color: #ffffff;">
+            <div class="att-sum-card att-sum-leave">
                 <div class="att-sum-label">رخصت</div>
                 <div class="att-sum-num" id="dailyLeaveCount">0</div>
             </div>
+        </div>
+
+        <div class="daily-summary-masjid-box">
+            <div class="daily-summary-masjid-name">امام حسین مسجد دھندہ</div>
+            <div class="daily-summary-masjid-date" id="dailySummaryMasjidDate"></div>
         </div>
 
         <div class="daily-status-lists-wrap" id="dailyAbsentLeaveLists">
@@ -2471,12 +2582,33 @@
     function saveW(name, v) { saveLocalRecord(name, 'w', v); }
     function saveWD(name, v) { saveLocalRecord(name, 'wD', v); }
 
+    function renderAutoChunkedStatusList(listEl, studentNames) {
+        const chunkSize = 6;
+        const chunks = [];
+        for (let i = 0; i < studentNames.length; i += chunkSize) {
+            chunks.push(studentNames.slice(i, i + chunkSize));
+        }
+        const colClass = chunks.length === 1 ? 'cols-1' : (chunks.length === 2 ? 'cols-2' : 'cols-3');
+        listEl.className = `daily-status-list ${colClass}`;
+        listEl.innerHTML = chunks.map((chunk, cIdx) => {
+            const startNum = cIdx * chunkSize;
+            const itemsHtml = chunk.map((st, idx) => `<div class="daily-status-item">${startNum + idx + 1}. ${st}</div>`).join('');
+            return `<div class="daily-status-col">${itemsHtml}</div>`;
+        }).join('');
+    }
+
     function updateDailyAttSummary() {
         const date = document.getElementById('mainDate').value;
         const dayData = (date && globalData[date]) ? globalData[date] : {};
         let presentCount = 0, absentCount = 0, leaveCount = 0;
         const absentNames = [];
         const leaveNames = [];
+
+        const summaryDateEl = document.getElementById('dailySummaryMasjidDate');
+        if (summaryDateEl && date) {
+            const dObjSummary = new Date(date);
+            summaryDateEl.innerText = `${urduDays[dObjSummary.getDay()]}، ${dObjSummary.getDate()} ${urduMonths[dObjSummary.getMonth()]} ${dObjSummary.getFullYear()}`;
+        }
 
         names.forEach(n => {
             const rec = dayData[n];
@@ -2507,7 +2639,7 @@
             if (absentNames.length > 0) {
                 absBox.style.display = 'block';
                 if (absBadgeEl) absBadgeEl.innerText = `تعداد: ${absentNames.length}`;
-                absListEl.innerHTML = absentNames.map((st, idx) => `<div class="daily-status-item">${idx + 1}. ${st}</div>`).join('');
+                renderAutoChunkedStatusList(absListEl, absentNames);
             } else {
                 absBox.style.display = 'none';
                 absListEl.innerHTML = '';
@@ -2521,7 +2653,7 @@
             if (leaveNames.length > 0) {
                 lvBox.style.display = 'block';
                 if (lvBadgeEl) lvBadgeEl.innerText = `تعداد: ${leaveNames.length}`;
-                lvListEl.innerHTML = leaveNames.map((st, idx) => `<div class="daily-status-item">${idx + 1}. ${st}</div>`).join('');
+                renderAutoChunkedStatusList(lvListEl, leaveNames);
             } else {
                 lvBox.style.display = 'none';
                 lvListEl.innerHTML = '';
